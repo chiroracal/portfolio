@@ -61,14 +61,14 @@ export function BarrelPanel() {
 /** The systems as a logo-first grid, in a scrolling window. */
 export function AIWindow() {
   return (
-    <SectionWindow label="Your systems">
+    <SectionWindow label="Supported AI tools">
       <AIStackGrid />
     </SectionWindow>
   )
 }
 export function AppsWindow() {
   return (
-    <SectionWindow label="Your apps">
+    <SectionWindow label="Illustrative workflow samples">
       <AppsSection />
     </SectionWindow>
   )
@@ -79,29 +79,28 @@ export function PlanPanel() {
   return (
     <div className="ppanel ppanel--frame">
       <FrameBar
-        host="yourdomain.com"
-        path="/sample-plan"
+        host="illustrative.sample"
+        path="/appointment-setting"
       />
-      <LiveFrame src="/placeholders/sample-plan.html" title="Sample document" />
+      <LiveFrame src="/samples/appointment-checklist.html" title="Illustrative appointment coordination checklist" />
     </div>
   )
 }
 
-/** `src` is a local page framed in the panel; `path` is what the fake
- *  address bar shows. Point these at your own pages. */
+/** Local illustrative pages framed in the panel. */
 type Build = { id: string; label: string; src: string; path: string; Icon: Icon }
 
 const BUILDS: Build[] = [
-  { id: 'ticketing', label: 'Featured Project One', src: '/placeholders/sample-plan.html?doc=1', path: '/featured-one', Icon: Ticket },
-  { id: 'framework', label: 'Featured Project Two', src: '/placeholders/sample-plan.html?doc=2', path: '/featured-two', Icon: Robot },
-  { id: 'workflow', label: 'Featured Project Three', src: '/placeholders/sample-plan.html?doc=3', path: '/featured-three', Icon: FlowArrow },
+  { id: 'ticketing', label: 'Illustrative DM triage sample', src: '/samples/appointment-checklist.html?doc=1', path: '/instagram-dm', Icon: Ticket },
+  { id: 'framework', label: 'Illustrative client update sample', src: '/samples/appointment-checklist.html?doc=2', path: '/client-communication', Icon: Robot },
+  { id: 'workflow', label: 'Illustrative sales follow-up sample', src: '/samples/appointment-checklist.html?doc=3', path: '/sales-support', Icon: FlowArrow },
 ]
 
-/** One build, framed, open on arrival. */
+/** One illustrative workflow sample, framed on arrival. */
 function BuildPanel({ build }: { build: Build }) {
   return (
     <div className="ppanel ppanel--frame">
-      <FrameBar host="yourdomain.com" path={build.path} />
+      <FrameBar host="illustrative.sample" path={build.path} />
       <LiveFrame src={build.src} title={build.label} />
     </div>
   )

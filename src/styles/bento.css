@@ -408,6 +408,13 @@
   .bento__reel-track { flex-direction: row; width: max-content; animation-name: bento-drift-left; animation-duration: 26s; }
   .bento__shot { width: 200px; }
 }
+/* The fixed rail leaves a narrower content panel on 1100–1349px screens.
+   Keep the four tool labels and all six service names legible in that panel. */
+@media (min-width: 1100px) and (max-width: 1349px) {
+  .bento__chip { gap: 5px; padding-right: 8px; padding-left: 7px; font-size: 11px; }
+  .bento__offer-num { display: none; }
+  .bento__offer-title { white-space: normal; overflow: visible; text-overflow: clip; }
+}
 @media (max-width: 639px) {
   .bento__card { padding: 14px; }
   .bento__icon { width: 32px; height: 32px; }

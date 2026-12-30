@@ -3,8 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { profile } from '@/data/profile'
 
 /**
- * Terms of Service - PLACEHOLDER. Legal text has to fit YOUR business, so
- * none is supplied. Paste your own terms into the sections below.
+ * Public note for visitors while no separate service terms are published.
  */
 export default function ToS() {
   const navigate = useNavigate()
@@ -22,20 +21,20 @@ export default function ToS() {
         </button>
 
         <h1 className="legal-page__title">Terms of Service</h1>
-        <p className="legal-page__updated">Last updated: PLACEHOLDER date</p>
+        <p className="legal-page__updated">Service information</p>
 
         <div className="legal-page__body">
           <h2>Using this site</h2>
-          <p>PLACEHOLDER - tell me what to put here: the basic terms for visiting this site.</p>
+          <p>This site provides information about Chero Racal’s Virtual Assistant services and contact details.</p>
 
           <h2>Work and payment</h2>
-          <p>PLACEHOLDER - tell me what to put here: how projects are scoped, billed and delivered.</p>
+          <p>No separate service terms or pricing schedule are published here. Discuss scope, schedule, fees and delivery expectations directly before starting work.</p>
 
           <h2>Ownership</h2>
-          <p>PLACEHOLDER - tell me what to put here: who owns the work and the content on this site.</p>
+          <p>Information and illustrative workflow samples on this site are for portfolio presentation. Any ownership or usage terms for commissioned work should be agreed directly before the work begins.</p>
 
           <h2>Liability</h2>
-          <p>PLACEHOLDER - tell me what to put here: your limits of liability.</p>
+          <p>This page is an informational summary and does not set out a complete service contract.</p>
 
           <h2>Contact</h2>
           <p>

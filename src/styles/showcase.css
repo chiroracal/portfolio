@@ -155,6 +155,79 @@
   padding-inline: clamp(14px, 1.4vw, 24px);
 }
 
+.flagship__sample {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 24px);
+  width: 100%;
+  height: 100%;
+  padding: clamp(18px, 4vw, 56px);
+  overflow: auto;
+  color: var(--navy);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 122, 26, 0.12), transparent 34%),
+    var(--paper);
+}
+.flagship__sample-kicker {
+  color: var(--orange-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.flagship__sample-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: clamp(20px, 2.3vw, 32px);
+  line-height: 1.2;
+}
+.flagship__sample-title svg { flex: 0 0 auto; color: var(--orange-ink); }
+.flagship__sample-steps {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flagship__sample-steps li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  font-size: clamp(12px, 1vw, 15px);
+}
+.flagship__sample-index {
+  color: var(--orange-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.flagship__sample-state {
+  color: var(--muted);
+  font-size: 11px;
+}
+.flagship__sample-note {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+  .flagship__sample-steps li { grid-template-columns: 28px minmax(0, 1fr); }
+  .flagship__sample-state { grid-column: 2; }
+}
+
 /* ---------- Below the shell ----------
    The three-column identity strip needs real width to be a strip; under it,
    the copy stacks the way Flagship's own responsive rules already stack the

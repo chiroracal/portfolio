@@ -9,14 +9,9 @@ import {
   BellRinging,
   VideoCamera,
   FileText,
-  Trophy,
-  XCircle,
   Hourglass,
   Heart,
-  Plug,
-  Sparkle,
 } from '@/components/slab'
-import type { Icon } from '@/components/slab'
 
 /**
  * Autopilot
@@ -39,30 +34,30 @@ const DESIGN_H = 388
 
 type FlowNode = {
   id: string
-  Icon: Icon
+  Icon: typeof Lightning
   title: string
   subtitle: string
   x: number
   y: number
-  variant?: 'trigger' | 'gate' | 'win' | 'lost'
+  variant?: 'trigger' | 'gate'
 }
 
 // x,y = top-left of the node box on the 1000x372 canvas (mirrors the flowchart).
 // Two tiers: the chain across the top, the outcomes fanning out just below.
 const NODES: FlowNode[] = [
   // top chain
-  { id: 'n-form',     Icon: Lightning,     title: 'Trigger',        subtitle: 'Form submitted',    x: 6,   y: 36,  variant: 'trigger' },
-  { id: 'n-email',    Icon: EnvelopeSimple, title: 'Send Email',    subtitle: 'Action',            x: 176, y: 36 },
-  { id: 'n-booked',   Icon: CalendarCheck, title: 'Update CRM',     subtitle: 'Action',            x: 346, y: 36 },
-  { id: 'n-24hr',     Icon: Clock,         title: 'Wait',           subtitle: 'Delay step',        x: 516, y: 36 },
-  { id: 'n-1hr',      Icon: BellRinging,   title: 'Reminder',       subtitle: 'Email & SMS',       x: 686, y: 36 },
-  { id: 'n-call',     Icon: VideoCamera,   title: 'Decision',       subtitle: 'Condition gate',    x: 866, y: 36, variant: 'gate' },
+  { id: 'n-form',     Icon: Lightning,     title: 'New inquiry',       subtitle: 'Illustrative trigger', x: 6,   y: 36,  variant: 'trigger' },
+  { id: 'n-email',    Icon: EnvelopeSimple, title: 'Review request',   subtitle: 'Check details',        x: 176, y: 36 },
+  { id: 'n-booked',   Icon: CalendarCheck, title: 'Organize record',  subtitle: 'Note context',         x: 346, y: 36 },
+  { id: 'n-24hr',     Icon: Clock,         title: 'Follow-up due',   subtitle: 'Agreed timing',        x: 516, y: 36 },
+  { id: 'n-1hr',      Icon: BellRinging,   title: 'Send reminder',   subtitle: 'If requested',         x: 686, y: 36 },
+  { id: 'n-call',     Icon: VideoCamera,   title: 'Appointment?',    subtitle: 'Review next step',     x: 866, y: 36, variant: 'gate' },
   // outcomes (one tier, fanning out of the decision gate)
-  { id: 'n-proposal', Icon: FileText,      title: 'Outcome A',      subtitle: 'Next action',       x: 56,  y: 268 },
-  { id: 'n-won',      Icon: Trophy,        title: 'Won',            subtitle: 'Goal reached',      x: 240, y: 268, variant: 'win' },
-  { id: 'n-maybe',    Icon: Hourglass,     title: 'Outcome B',      subtitle: 'Not ready yet',     x: 468, y: 268 },
-  { id: 'n-nurture',  Icon: Heart,         title: 'AI Step',        subtitle: 'Follow-up drip',    x: 652, y: 268 },
-  { id: 'n-lost',     Icon: XCircle,       title: 'Lost',           subtitle: 'Closed out',        x: 866, y: 268, variant: 'lost' },
+  { id: 'n-proposal', Icon: FileText,      title: 'Share options',      subtitle: 'When appropriate', x: 56,  y: 268 },
+  { id: 'n-won',      Icon: CalendarCheck, title: 'Ready to schedule', subtitle: 'Possible next step', x: 240, y: 268 },
+  { id: 'n-maybe',    Icon: Hourglass,     title: 'Await reply',        subtitle: 'Keep context', x: 468, y: 268 },
+  { id: 'n-nurture',  Icon: Heart,         title: 'Follow up',          subtitle: 'As agreed', x: 652, y: 268 },
+  { id: 'n-lost',     Icon: EnvelopeSimple, title: 'Needs review',     subtitle: 'Check details', x: 866, y: 268 },
 ]
 
 type LinkKind = 'solid' | 'dash' | 'loop'
@@ -84,12 +79,6 @@ const LINKS: Link[] = [
   // outcome follow-ons (solid)
   { from: 'n-proposal', to: 'n-won' },
   { from: 'n-maybe',    to: 'n-nurture' },
-]
-
-export const TOOLS: { Icon: Icon; label: string }[] = [
-  { Icon: Plug,           label: 'Your CRM' },
-  { Icon: EnvelopeSimple, label: 'Email & SMS' },
-  { Icon: Sparkle,        label: 'AI Assistant' },
 ]
 
 const SVGNS = 'http://www.w3.org/2000/svg'
@@ -327,7 +316,10 @@ export default function Autopilot({ compact = false, maxScale = 1 }: AutopilotPr
     if (!el) return
     const io = new IntersectionObserver(
       ([entry]) => {
-        for (const t of tweensRef.current) entry.isIntersecting ? t.play() : t.pause()
+        for (const t of tweensRef.current) {
+          if (entry.isIntersecting) t.play()
+          else t.pause()
+        }
       },
       { threshold: 0 },
     )
@@ -340,19 +332,18 @@ export default function Autopilot({ compact = false, maxScale = 1 }: AutopilotPr
       ref={sectionRef}
       className={compact ? 'autopilot autopilot--compact' : 'autopilot'}
       id="autopilot"
-      aria-label={compact ? 'Example automation flow, end to end' : undefined}
+      aria-label={compact ? 'Illustrative lead follow-up workflow' : undefined}
       aria-labelledby={compact ? undefined : 'autopilot-heading'}
       data-reveal
     >
       {!compact && (
       <header className="autopilot__head">
-        <span className="autopilot__eyebrow">Live automation</span>
+        <span className="autopilot__eyebrow">Illustrative sample</span>
         <h2 id="autopilot-heading" className="autopilot__headline">
-          Your workflow, end to end.
+          Lead follow-up workflow.
         </h2>
         <p className="autopilot__intro">
-          PLACEHOLDER - tell me what to put here: two or three sentences walking
-          through this example automation, from the trigger to each outcome.
+          A conceptual example of reviewing an inquiry, organizing the details and coordinating follow-up. The flow is illustrative and does not represent client data or a measured result.
         </p>
       </header>
       )}
@@ -364,12 +355,12 @@ export default function Autopilot({ compact = false, maxScale = 1 }: AutopilotPr
             <span className="autopilot__dot autopilot__dot--y" />
             <span className="autopilot__dot autopilot__dot--g" />
           </span>
-          <span className="autopilot__titlebar-label">Automation Workflow</span>
+          <span className="autopilot__titlebar-label">Illustrative Workflow</span>
         </div>
 
         <div className="autopilot__canvas">
           <p className="autopilot__caption">
-            Your flow caption, in one short line.
+            Inquiry review · follow-up · appointment coordination
           </p>
 
           <div className="autopilot__board" aria-hidden="true">
@@ -388,14 +379,7 @@ export default function Autopilot({ compact = false, maxScale = 1 }: AutopilotPr
             </div>
           </div>
 
-          <ul className="autopilot__tools" role="list" aria-label="Tools that power this flow">
-            {TOOLS.map(({ Icon: ToolIcon, label }) => (
-              <li key={label} className="autopilot__tool">
-                <ToolIcon size={14} weight="duotone" aria-hidden="true" />
-                <span>{label}</span>
-              </li>
-            ))}
-          </ul>
+
         </div>
       </div>
     </section>

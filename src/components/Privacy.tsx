@@ -3,9 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { profile } from '@/data/profile'
 
 /**
- * Privacy Policy - PLACEHOLDER. Legal text has to describe YOUR site and what
- * it collects, so none is supplied. Write it (or have a lawyer or a policy
- * generator write it) and paste it into the sections below.
+ * Privacy information for this portfolio, based on the behavior in this repo.
  */
 export default function Privacy() {
   const navigate = useNavigate()
@@ -23,20 +21,20 @@ export default function Privacy() {
         </button>
 
         <h1 className="legal-page__title">Privacy Policy</h1>
-        <p className="legal-page__updated">Last updated: PLACEHOLDER date</p>
+        <p className="legal-page__updated">Site privacy information</p>
 
         <div className="legal-page__body">
           <h2>Who this covers</h2>
-          <p>PLACEHOLDER - tell me what to put here: who runs this site and which sites this policy applies to.</p>
+          <p>This portfolio is maintained by Chero Racal and covers this website.</p>
 
           <h2>What is collected</h2>
-          <p>PLACEHOLDER - tell me what to put here: what the contact form and any analytics collect.</p>
+          <p>The site stores your selected color theme in your browser. The contact form prepares an email addressed to Chero; if you send it, your email provider transmits the message. This project also supports an optional contact endpoint that may be configured by the site owner.</p>
 
           <h2>How it is used</h2>
-          <p>PLACEHOLDER - tell me what to put here: what you do with that data and who else sees it.</p>
+          <p>Information you choose to send is used to respond to your inquiry. Your email provider handles the message you send. No analytics service is configured in this portfolio code.</p>
 
           <h2>How long it is kept</h2>
-          <p>PLACEHOLDER - tell me what to put here: retention periods and how to ask for deletion.</p>
+          <p>The theme preference remains in your browser until you clear this site’s local storage. For questions about an email you have sent, contact Chero at the address below.</p>
 
           <h2>Contact</h2>
           <p>

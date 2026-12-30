@@ -1,5 +1,4 @@
-import type { CSSProperties } from 'react'
-import { ArrowUpRight, MapPin } from '@/components/slab'
+import { ArrowUpRight, MapPin, Briefcase, EnvelopeSimple, Target, CalendarCheck, InstagramLogo, ChatCircleText } from '@/components/slab'
 import { profile } from '@/data/profile'
 
 /**
@@ -9,52 +8,35 @@ import { profile } from '@/data/profile'
  * on the right. Sized to the panel, so nothing here scrolls.
  *
  * The left column is a ladder, not a paragraph block: one display statement,
- * one line of context, then the four things you do - each carrying the marks
- * of the tools it is built with. The tools are the proof, so they are the
- * visual. Swap the marks below for your own (any square SVG/PNG in public/).
+ * one line of context, then the four areas of support offered.
  */
-
-const N8N = { src: '/icons/ai/n8n.svg', name: 'n8n' }
-const ZAPIER = { src: '/icons/ai/zapier.svg', name: 'Zapier' }
-const DOCKER = { src: '/icons/ai/docker.svg', name: 'Docker' }
-const CLAUDE = { src: '/icons/ai/claude-color.svg', name: 'Claude' }
-const CODEX = { src: '/icons/ai/codex.svg', name: 'Codex' }
-const GLM = { src: '/icons/ai/zhipu.svg', name: 'GLM' }
-const QWEN = { src: '/icons/ai/qwen.svg', name: 'Qwen' }
-const HERMES = { src: '/icons/ai/hermes.svg', name: 'Hermes' }
-const NAMECHEAP = { src: '/icons/ai/namecheap.svg', name: 'Namecheap' }
-const CLOUDFLARE = { src: '/icons/ai/cloudflare.svg', name: 'Cloudflare' }
-const GITHUB = { src: '/icons/ai/github.svg', name: 'GitHub' }
-const GWS = { src: '/icons/googleworkspace.svg', name: 'Google Workspace' }
-const SLACK = { src: '/icons/ai/slack-color.svg', name: 'Slack' }
-const FIREFLIES = { src: '/icons/ai/fireflies.png', name: 'Fireflies' }
 
 type Capability = {
   index: string
   title: string
-  marks: { src: string; name: string }[]
+  Icon: typeof Target
 }
 
 const CAPABILITIES: Capability[] = [
   {
     index: '01',
-    title: 'Your role 1',
-    marks: [N8N, ZAPIER, DOCKER],
+    title: 'Lead generation',
+    Icon: Target,
   },
   {
     index: '02',
-    title: 'Your role 2',
-    marks: [CLAUDE, CODEX, GLM, QWEN, HERMES],
+    title: 'Appointment setting',
+    Icon: CalendarCheck,
   },
   {
     index: '03',
-    title: 'Your role 3',
-    marks: [CLAUDE, CODEX, NAMECHEAP, CLOUDFLARE, GITHUB],
+    title: 'Instagram DM management',
+    Icon: InstagramLogo,
   },
   {
     index: '04',
-    title: 'Your role 4',
-    marks: [GWS, SLACK, FIREFLIES],
+    title: 'Client communication, sales support and administration',
+    Icon: ChatCircleText,
   },
 ]
 
@@ -67,39 +49,35 @@ export default function AboutGrid() {
           {`Hi, I’m ${profile.firstName}.`}
         </h1>
         <p className="pgrid__lede">
-          PLACEHOLDER - tell me what to put here: one line on what you do.
+          I support lead generation, appointment setting and client communication.
         </p>
       </header>
 
       <div className="home__glass agrid__glass">
         <div className="agrid__copy">
           <p className="agrid__lead">
-            Your big statement goes here, in one or two lines.
-            <span> A softer second half that finishes the thought.</span>
+            Thoughtful support keeps client conversations moving.
+            <span> I help teams stay focused on the next step.</span>
           </p>
 
           <p className="agrid__note">
-            <strong>Your company name</strong>, and{' '}
-            <a className="agrid__link" href="#">
-              your product
-            </a>{' '}
-            - PLACEHOLDER - tell me what to put here: two sentences on your company, what
-            you sell or build, and who it is for.
+            As a Filipino Virtual Assistant, I support businesses with lead generation,
+            appointment setting, Instagram DMs, client communication, sales support and
+            administration. I bring a people-first approach to everyday follow-up and
+            keeping work organized.
           </p>
 
           <ul className="agrid__caps" role="list">
             {CAPABILITIES.map((c) => (
-              <li key={c.index} className="agrid__cap">
+              <li
+                key={c.index}
+                className="agrid__cap"
+                style={{ gridTemplateColumns: 'calc(var(--tile) + var(--overlap)) minmax(0, 1fr) auto' }}
+              >
                 <span className="agrid__cap-marks">
-                  {c.marks.map((m, i) => (
-                    <span
-                      key={m.name}
-                      className="agrid__mark"
-                      style={{ '--i': c.marks.length - i } as CSSProperties}
-                    >
-                      <img src={m.src} alt={m.name} loading="lazy" decoding="async" />
-                    </span>
-                  ))}
+                  <span className="agrid__mark">
+                    <c.Icon size={18} weight="duotone" aria-hidden="true" />
+                  </span>
                 </span>
                 <span className="agrid__cap-title">{c.title}</span>
                 <span className="agrid__cap-index" aria-hidden="true">
@@ -113,11 +91,11 @@ export default function AboutGrid() {
           <div className="agrid__bar">
             <span className="agrid__cell">
               <span className="agrid__cell-mark agrid__cell-mark--img">
-                <img src="/placeholders/badge.svg" alt="" loading="lazy" decoding="async" />
+                <Briefcase size={18} weight="duotone" aria-hidden="true" />
               </span>
               <span className="agrid__cell-copy">
-                <span className="agrid__cell-title">Credential name</span>
-                <span className="agrid__cell-meta">Credential ID</span>
+                <span className="agrid__cell-title">Virtual Assistant</span>
+                <span className="agrid__cell-meta">Services and support</span>
               </span>
             </span>
 
@@ -127,32 +105,33 @@ export default function AboutGrid() {
               </span>
               <span className="agrid__cell-copy">
                 <span className="agrid__cell-title">{profile.location}</span>
-                <span className="agrid__cell-meta">Timezone · working hours</span>
+                <span className="agrid__cell-meta">Professional background</span>
               </span>
             </span>
 
-            <a className="agrid__cell agrid__cell--wide" href="#">
+            <a className="agrid__cell agrid__cell--wide" href={`mailto:${profile.email}`}>
               <span className="agrid__cell-mark agrid__cell-mark--plain">
-                <img src="/placeholders/logo.svg" alt="" loading="lazy" decoding="async" />
+                <EnvelopeSimple size={18} weight="duotone" aria-hidden="true" />
               </span>
               <span className="agrid__cell-copy">
-                <span className="agrid__cell-title">Community or affiliation</span>
-                <span className="agrid__cell-meta">Your role there</span>
+                <span className="agrid__cell-title">{profile.email}</span>
+                <span className="agrid__cell-meta">Email Chero</span>
               </span>
               <ArrowUpRight className="agrid__cell-go" size={15} weight="bold" aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        <div className="agrid__portrait">
+        <div className="agrid__portrait agrid__portrait--editorial">
           <img
-            src="/avatar.svg"
-            alt="Portrait placeholder"
+            src={profile.hero.portraitSrc}
+            alt={profile.hero.portraitAlt}
             loading="eager"
             decoding="async"
             width={400}
             height={400}
           />
+          <span className="agrid__portrait-note">Portrait update pending</span>
         </div>
       </div>
     </section>

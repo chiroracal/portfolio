@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sample Document - Placeholder</title>
+<title>Illustrative Appointment Setting Sample</title>
 <meta name="robots" content="noindex">
 <style>
   :root {
@@ -72,54 +72,33 @@
 </head>
 <body>
   <main class="doc">
-    <span class="tag">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9 1.5V5h4"/></svg>
-      <span id="doc-kind">Placeholder sample document</span>
-    </span>
-    <h1 id="doc-title">Your document title goes here.</h1>
-    <p class="lede">PLACEHOLDER - tell me what to put here: a one-line summary of this plan or case study, who it was for, and the result.</p>
-
+    <span class="tag">Illustrative workflow sample</span>
+    <h1 id="doc-title">Appointment setting checklist</h1>
+    <p class="lede">A conceptual example of organizing appointment-setting support. This is not client work and contains no client data or claimed results.</p>
     <div class="meta">
-      <div><span>Client</span><b>Client Name</b></div>
-      <div><span>Timeline</span><b>0 weeks</b></div>
-      <div><span>Outcome</span><b>Result metric</b></div>
+      <div><span>Sample type</span><b>Illustrative</b></div>
+      <div><span>Focus</span><b>Scheduling support</b></div>
+      <div><span>Use</span><b>Concept only</b></div>
     </div>
-
-    <h2><i>01</i>The problem</h2>
-    <div class="hint"><strong>PLACEHOLDER - tell me what to put here:</strong> what was broken or missing before you started, in two or three sentences.</div>
-
-    <h2><i>02</i>The plan</h2>
-    <p class="hint"><strong>PLACEHOLDER - tell me what to put here:</strong> the steps you mapped out before building anything.</p>
-    <div class="flow" aria-label="Example flow">
-      <span>Step one</span><em>&rarr;</em>
-      <span>Step two</span><em>&rarr;</em>
-      <span>Decision?</span><em>&rarr;</em>
-      <span class="on">Result</span>
+    <h2><i>01</i>Review the request</h2>
+    <p class="hint">Read the available inquiry and identify any details needed before scheduling.</p>
+    <h2><i>02</i>Coordinate a time</h2>
+    <p class="hint">Check the shared availability and confirm a suitable appointment with the relevant people.</p>
+    <div class="flow" aria-label="Illustrative appointment coordination flow">
+      <span>Review inquiry</span><em>&rarr;</em><span>Check availability</span><em>&rarr;</em><span>Confirm time</span>
     </div>
-
-    <h2><i>03</i>What was built</h2>
-    <div class="hint"><strong>PLACEHOLDER - tell me what to put here:</strong> the pieces you delivered.</div>
-    <ul class="list">
-      <li>Deliverable one</li>
-      <li>Deliverable two</li>
-      <li>Deliverable three</li>
-    </ul>
-
-    <h2><i>04</i>Results</h2>
-    <div class="hint"><strong>PLACEHOLDER - tell me what to put here:</strong> the numbers or the change the client saw afterwards.</div>
-
-    <footer>This is a placeholder page shipped with the template. Replace public/placeholders/sample-plan.html with your own document.</footer>
+    <h2><i>03</i>Keep records current</h2>
+    <ul class="list"><li>Record appointment details</li><li>Update the relevant calendar or tracker</li><li>Note any follow-up action</li></ul>
+    <h2><i>04</i>Share an update</h2>
+    <p class="hint">Provide a clear status update so the next step is easy to see.</p>
+    <footer>Illustrative sample only. No client identity, feedback, timeline, or outcome is represented.</footer>
   </main>
   <script>
-    // ?doc=N labels the page for the featured-project panels that reuse it.
     (function () {
       var n = new URLSearchParams(location.search).get('doc');
-      var names = { '1': 'Featured Project One', '2': 'Featured Project Two', '3': 'Featured Project Three' };
-      if (!n || !names[n]) return;
-      var kind = document.getElementById('doc-kind');
+      var names = { '1': 'Instagram DM triage checklist', '2': 'Client communication update', '3': 'Sales follow-up tracker' };
       var title = document.getElementById('doc-title');
-      if (kind) kind.textContent = 'Placeholder - ' + names[n];
-      if (title) title.textContent = names[n] + ': your page goes here.';
+      if (title && names[n]) title.textContent = names[n];
     })();
   </script>
 </body>

@@ -4,7 +4,8 @@ import { useMemo } from 'react'
  * ToolsMarquee
  *
  * Horizontally scrolling strip of brand logos + labels for the tools you work with.
- * PLACEHOLDER - swap the list below for your own tools (icons live in public/icons/).
+ * Chero's supported tools, with compact fallback marks where the template
+ * does not bundle an official logo asset.
  * The strip lives on the cream shader page, NOT inside a dark section.
  *
  * Implementation notes:
@@ -15,12 +16,11 @@ import { useMemo } from 'react'
  *     1. Single-color simple-icons SVGs (.svg) are rendered as CSS masks tinted
  *        via a per-item `--brand-color` custom property. This lets us ship one
  *        black-shape file per brand and paint it with the brand color.
- *     2. Multi-color brand marks (PNG or multi-color SVG - GoHighLevel,
- *        Lightspeed, Claude Code, VS Code, Google Workspace) are rendered as
+ *     2. Multi-color brand marks are rendered as
  *        raw `<img>` tags because gradients/layered fills cannot be reduced to
  *        a single silhouette.
- *   The renderer picks the mode by whether a `color` is set: color -> mask,
- *   no color -> img.
+ *   The renderer uses a CSS mask for tinted monochrome SVGs, an image for
+ *   provided full-color logos, or a small text mark when no logo is bundled.
  * - Brand colors live in the data layer below (not tokens.css) because they are
  *   external brand identifiers, not part of the site palette. They are passed to
  *   CSS via `--brand-color` custom properties so the component stylesheet stays
@@ -32,23 +32,24 @@ import { useMemo } from 'react'
 
 type Tool = {
   name: string
-  iconPath: string
+  iconPath?: string
+  /** Plain-text marks stand in for a logo asset when none is bundled. */
+  mark?: string
   /** When set, the SVG silhouette is tinted via CSS mask. Omit for multi-color marks. */
   color?: string
 }
 
-export const tools: Tool[] = [
-  { name: 'Claude Code',          iconPath: '/icons/claude-code-logo.png' },
-  { name: 'Codex',                iconPath: '/icons/codex.svg',           color: '#000000' },
-  { name: 'Cursor',               iconPath: '/icons/cursor.svg',          color: '#0F172A' },
-  { name: 'Hermes AI',            iconPath: '/icons/nousresearch.svg',    color: '#18181B' },
-  { name: 'VS Code',              iconPath: '/icons/vscode.svg' },
-  { name: 'GoHighLevel',          iconPath: '/icons/gohighlevel.png' },
-  { name: 'Lightspeed X-Series',  iconPath: '/icons/lightspeed.png' },
-  { name: 'Google Workspace',     iconPath: '/icons/googleworkspace.svg' },
-  { name: 'Zendesk',              iconPath: '/icons/zendesk.svg',         color: '#03363D' },
-  { name: 'Intercom',             iconPath: '/icons/intercom.svg',        color: '#1F8DED' },
-  { name: 'Slack',                iconPath: '/icons/slack.svg',           color: '#611F69' },
+const tools: Tool[] = [
+  { name: 'GoHighLevel', iconPath: '/icons/gohighlevel.png' },
+  { name: 'Google Workspace', iconPath: '/icons/googleworkspace.svg' },
+  { name: 'Canva', mark: 'C', color: '#00C4CC' },
+  { name: 'Calendly', mark: 'C', color: '#006BFF' },
+  { name: 'Slack', iconPath: '/icons/slack.svg' },
+  { name: 'ChatGPT', iconPath: '/icons/openai.svg' },
+  { name: 'Claude', iconPath: '/icons/anthropic.svg' },
+  { name: 'Gemini', mark: '✦', color: '#4285F4' },
+  { name: 'Grok', mark: 'X', color: '#111827' },
+  { name: 'CapCut', mark: 'CC', color: '#111827' },
 ]
 
 export default function ToolsMarquee() {
@@ -60,14 +61,14 @@ export default function ToolsMarquee() {
     <section className="tools-marquee" aria-label="Tools I work with" data-reveal>
       <div className="tools-marquee__track" aria-hidden="true">
         {doubled.map((tool, i) => {
-          const useMask = tool.iconPath.endsWith('.svg') && !!tool.color
+          const useMask = !!tool.iconPath && tool.iconPath.endsWith('.svg') && !!tool.color
           return (
             <div key={`${tool.name}-${i}`} className="tools-marquee__item">
               {/* A plain box on desktop (display: contents); on phones it is
                   the rounded app-icon tile - a masked icon cannot carry its
                   own background, so the tile needs its own element. */}
               <span className="tools-marquee__tile">
-                {useMask ? (
+                {tool.iconPath && useMask ? (
                   <span
                     className="tools-marquee__icon"
                     style={{
@@ -75,7 +76,7 @@ export default function ToolsMarquee() {
                       ['--brand-color' as string]: tool.color ?? 'var(--navy)',
                     }}
                   />
-                ) : (
+                ) : tool.iconPath ? (
                   <img
                     className="tools-marquee__img"
                     src={tool.iconPath}
@@ -86,6 +87,22 @@ export default function ToolsMarquee() {
                     width={20}
                     height={20}
                   />
+                ) : (
+                  <span
+                    className="tools-marquee__glyph"
+                    style={{
+                      color: tool.color,
+                      width: 20,
+                      height: 20,
+                      display: 'grid',
+                      placeItems: 'center',
+                      fontWeight: 700,
+                      fontSize: 13,
+                    }}
+                    aria-hidden="true"
+                  >
+                    {tool.mark}
+                  </span>
                 )}
               </span>
               <span className="tools-marquee__label">{tool.name}</span>

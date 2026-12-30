@@ -2262,10 +2262,8 @@
   pointer-events: none;
 }
 
-/* Placeholder shown when no imageSrc is provided. Radial accent bloom
-   plus the app's initials in display type - feels intentional, not
-   "missing image". */
-.app-card__img-placeholder {
+/* Branded visual fallback when an illustrative sample has no cover image. */
+.app-card__img-fallback {
   width: 100%;
   height: 100%;
   display: grid;

@@ -22,9 +22,8 @@ type Props = {
   onOpen: (funnel: Funnel, trigger?: HTMLElement | null) => void
 }
 
-function thumbSrc(f: Funnel) {
-  const dir = f.dir ?? 'funnels'
-  return `/${dir}/thumbs/${f.file.replace('.html', '.jpeg')}`
+function thumbSrc() {
+  return '/illustrative-workflow.svg'
 }
 
 export default function FunnelBarrel({ funnels, onOpen }: Props) {
@@ -172,7 +171,7 @@ export default function FunnelBarrel({ funnels, onOpen }: Props) {
         })
         material.userData.base = 1
         mats[counter] = material
-        material.map = loadTex(thumbSrc(funnel), counter)
+        material.map = loadTex(thumbSrc(), counter)
         const mesh = new THREE.Mesh(sharedGeo, material)
         const baseAngle = c * anglePer + (r % 2 ? anglePer * 0.5 : 0) // brick offset
         mesh.rotation.y = baseAngle
