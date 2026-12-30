@@ -56,6 +56,13 @@
   line-height: 1.4;
   text-align: center;
 }
+.rail__signature {
+  margin-top: 10px;
+  color: #72C9C6;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
 [data-theme='dark'] .rail__link.active {
   background: rgba(114, 201, 198, 0.11);
   box-shadow: inset 2px 0 0 var(--aurora-mint, #B7F5D5), inset 0 0 0 1px rgba(169, 223, 229, 0.09);

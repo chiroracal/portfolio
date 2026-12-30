@@ -60,6 +60,7 @@ export default function Rail() {
           {profile.handle}
         </p>
         <p className="rail__role">{profile.role}</p>
+        <span className="rail__signature" aria-hidden="true">PEOPLE FIRST&nbsp; / &nbsp;CR.</span>
 
         <div className="rail__actions">
           <ul className="rail__socials" role="list" aria-label="Social profiles">

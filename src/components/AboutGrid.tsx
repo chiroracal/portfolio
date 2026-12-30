@@ -123,6 +123,9 @@ export default function AboutGrid() {
         </div>
 
         <div className="agrid__portrait agrid__portrait--editorial">
+          <span className="agrid__portrait-kicker">PEOPLE FIRST <ArrowUpRight size={12} weight="bold" aria-hidden="true" /></span>
+          <span className="agrid__portrait-monogram" aria-hidden="true">CR<span>.</span></span>
+          <span className="agrid__portrait-asterisk" aria-hidden="true">✳</span>
           <img
             src={profile.hero.portraitSrc}
             alt={profile.hero.portraitAlt}
@@ -131,6 +134,7 @@ export default function AboutGrid() {
             width={1254}
             height={1254}
           />
+          <span className="agrid__portrait-caption" aria-hidden="true">Chero Racal&nbsp; / &nbsp;01</span>
         </div>
       </div>
     </section>

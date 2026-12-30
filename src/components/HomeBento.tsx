@@ -72,6 +72,7 @@ export default function HomeBento() {
               <img src={src} alt="" loading="lazy" decoding="async" />
             </span>
           ))}
+          <span className="bento__photo-label">PEOPLE FIRST</span>
         </div>
       </Link>
 

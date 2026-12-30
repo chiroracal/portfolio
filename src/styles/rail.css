@@ -30,14 +30,13 @@
   .rail__avatar {
     position: relative;
     display: block;
-    width: clamp(132px, 21vh, 190px);
+    width: clamp(112px, 16vh, 148px);
     aspect-ratio: 1;
     overflow: hidden;
     border: 1px solid var(--line-strong);
     border-radius: 50%;
     background: #FFFFFF;
-    box-shadow: 0 10px 28px -18px rgba(6, 12, 26, 0.38);
-    /* Circular portrait presentation used consistently across desktop routes. */
+    box-shadow: 0 0 0 4px rgba(114, 201, 198, 0.11), 0 12px 28px -18px rgba(6, 12, 26, 0.48);
   }
   .rail__avatar::before {
     display: none;
