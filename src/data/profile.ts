@@ -43,7 +43,7 @@ export const profile: Profile = {
   firstName: 'Chero',
   handle: '@chiroracal',
   role: 'Marketing & Content Coordinator',
-  avatarSrc: '/avatar.svg',
+  avatarSrc: '/images/chero-racal-portrait.webp',
   email: 'chiroracal@gmail.com',
   location: 'Filipino',
   // Service areas shown on Home's phone layout.
@@ -57,8 +57,8 @@ export const profile: Profile = {
   displayName: { line1: 'Turning conversations', line2: 'into opportunities.' },
   hero: {
     body: "I'm Chero Racal, a Filipino Marketing & Content Coordinator supporting lead generation, appointment setting, client communication, operations and sales support.",
-    portraitSrc: '/avatar.svg',
-    portraitAlt: 'Temporary profile illustration for Chero; real portrait pending.',
+    portraitSrc: '/images/chero-racal-portrait.webp',
+    portraitAlt: 'Chero Racal, Marketing & Content Coordinator.',
   },
   socials: [],
 }

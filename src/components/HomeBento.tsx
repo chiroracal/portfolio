@@ -29,7 +29,7 @@ const OFFERS = [
   { Icon: FolderOpen, title: 'Administrative support', note: 'Day-to-day organization' },
 ] as const
 
-const PHOTOS = [profile.avatarSrc, profile.avatarSrc, profile.avatarSrc]
+const PHOTOS = [profile.avatarSrc]
 const leaves = (node: StackNode): StackNode[] =>
   node.children?.length ? node.children.flatMap(leaves) : [node]
 const AI_TOOLS = leaves(aiStack)
@@ -67,8 +67,8 @@ export default function HomeBento() {
       <Link to="/about" className="bento__card bento__card--about">
         <CardHead Icon={User} title="About" desc="Meet Chero, a Filipino Virtual Assistant." />
         <div className="bento__media bento__fan" aria-hidden="true">
-          {PHOTOS.map((src, i) => (
-            <span key={i} className="bento__photo" style={{ ['--i' as string]: i }}>
+          {PHOTOS.map((src) => (
+            <span key={src} className="bento__photo">
               <img src={src} alt="" loading="lazy" decoding="async" />
             </span>
           ))}

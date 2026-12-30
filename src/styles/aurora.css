@@ -43,11 +43,8 @@
   border-right: 1px solid rgba(169, 223, 229, 0.10);
   box-shadow: 18px 0 60px -48px rgba(3, 8, 6, 0.9);
 }
-[data-theme='dark'] .rail__avatar::before {
-  background: radial-gradient(ellipse at 50% 70%, rgba(114, 201, 198, 0.18), transparent 70%);
-}
-[data-theme='dark'] .rail__avatar img {
-  filter: drop-shadow(0 16px 26px rgba(3, 8, 6, 0.56));
+[data-theme='dark'] .rail__avatar {
+  box-shadow: 0 0 0 3px rgba(114, 201, 198, 0.10), 0 16px 34px -20px rgba(3, 8, 6, 0.72);
 }
 .rail__role {
   margin-top: 7px;
@@ -142,6 +139,10 @@
   text-transform: none;
 }
 [data-theme='dark'] .bento__card:hover .bento__title { color: #B7F5D5; }
+[data-theme='dark'] .bento__photo {
+  border-color: rgba(114, 201, 198, 0.28);
+  box-shadow: 0 0 0 5px rgba(16, 40, 35, 0.7), 0 18px 38px -20px rgba(3, 8, 6, 0.72), 0 0 24px -18px rgba(114, 201, 198, 0.48);
+}
 [data-theme='dark'] .bento__chip,
 [data-theme='dark'] .bento__review {
   color: #F1F8F7;

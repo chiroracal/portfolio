@@ -128,10 +128,9 @@ export default function AboutGrid() {
             alt={profile.hero.portraitAlt}
             loading="eager"
             decoding="async"
-            width={400}
-            height={400}
+            width={1254}
+            height={1254}
           />
-          <span className="agrid__portrait-note">Portrait update pending</span>
         </div>
       </div>
     </section>

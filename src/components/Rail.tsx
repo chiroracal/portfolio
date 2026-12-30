@@ -47,7 +47,7 @@ export default function Rail() {
         <span className="rail__avatar">
           <img
             src={profile.avatarSrc}
-            alt={profile.name}
+            alt={profile.hero.portraitAlt}
             width={120}
             height={120}
           />
