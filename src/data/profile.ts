@@ -42,7 +42,7 @@ export const profile: Profile = {
   name: 'Chero Racal',
   firstName: 'Chero',
   handle: '@chiroracal',
-  role: 'Filipino Virtual Assistant',
+  role: 'Marketing & Content Coordinator',
   avatarSrc: '/avatar.svg',
   email: 'chiroracal@gmail.com',
   location: 'Filipino',
@@ -56,7 +56,7 @@ export const profile: Profile = {
   // Keep it short: two halves, 5-8 words total.
   displayName: { line1: 'Turning conversations', line2: 'into opportunities.' },
   hero: {
-    body: "I'm Chero Racal, a Filipino Virtual Assistant helping businesses turn leads, conversations, and follow-ups into organized sales opportunities.",
+    body: "I'm Chero Racal, a Filipino Marketing & Content Coordinator supporting lead generation, appointment setting, client communication, operations and sales support.",
     portraitSrc: '/avatar.svg',
     portraitAlt: 'Temporary profile illustration for Chero; real portrait pending.',
   },

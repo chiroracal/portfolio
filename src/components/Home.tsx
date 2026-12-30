@@ -40,7 +40,10 @@ export default function Home() {
         <div className="home__headline">
           <h1 className="home__title" id="home-title">
             <span className="home__line">{displayName.line1}</span>
-            <span className="home__line">{displayName.line2}</span>
+            <span className="home__line">
+              {displayName.line2.slice(0, displayName.line2.lastIndexOf('opportunities.'))}
+              <span className="home__highlight">{displayName.line2.slice(displayName.line2.lastIndexOf('opportunities.'))}</span>
+            </span>
           </h1>
 
           {!phone && (

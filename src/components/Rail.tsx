@@ -59,6 +59,7 @@ export default function Rail() {
         <p className="rail__handle">
           {profile.handle}
         </p>
+        <p className="rail__role">{profile.role}</p>
 
         <div className="rail__actions">
           <ul className="rail__socials" role="list" aria-label="Social profiles">

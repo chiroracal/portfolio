@@ -112,11 +112,32 @@ const frag = `
     float w       = fwidth(bands) * HAIRLINE_PIXELS * 0.5;
     float line    = 1.0 - smoothstep(0.0, w, dist);
 
-    // Theme colors (kept identical to v1 so the rest of the page does not shift).
+    // The light theme retains the original cream field. Dark mode uses a
+    // restrained forest-and-aqua aurora with a deep edge vignette.
     vec3 bgLight   = vec3(0.957, 0.957, 0.929); // #F4F4ED cream
     vec3 lineLight = vec3(0.46,  0.46,  0.46);  // soft neutral gray contour on cream
-    vec3 bgDark    = vec3(0.024, 0.047, 0.102); // #060C1A navy ink
-    vec3 lineDark  = vec3(1.0,   1.0,   1.0);   // solid white on navy (black would be invisible)
+    vec3 bgDark    = vec3(0.043, 0.094, 0.094); // #0B1818 midnight green
+    // Keep glow placement normalized to the viewport so the same soft fields
+    // remain visible on phones and ultrawide displays.
+    vec2 auroraUv  = vUv - 0.5;
+    vec2 forestDelta = (auroraUv - vec2(-0.04, -0.05)) * vec2(1.1, 1.25);
+    vec2 aquaDelta   = (auroraUv - vec2(0.18, 0.18)) * vec2(1.15, 1.35);
+    vec2 iceDelta    = (auroraUv - vec2(-0.24, 0.20)) * vec2(1.15, 1.25);
+    vec2 warmDelta   = (auroraUv - vec2(0.36, -0.30)) * vec2(1.65, 1.7);
+    float pulse = 0.96 + 0.04 * sin(uTime * 0.12);
+    float forestGlow = exp(-dot(forestDelta, forestDelta) * 2.0);
+    float aquaGlow   = exp(-dot(aquaDelta, aquaDelta) * 2.45) * pulse;
+    float iceGlow    = exp(-dot(iceDelta, iceDelta) * 2.8) * (0.97 + 0.03 * cos(uTime * 0.10));
+    float warmGlow   = exp(-dot(warmDelta, warmDelta) * 4.0);
+    bgDark = mix(bgDark, vec3(0.063, 0.157, 0.137), forestGlow * 0.84);
+    bgDark += vec3(0.073, 0.17, 0.17) * aquaGlow * 0.72;
+    bgDark += vec3(0.052, 0.105, 0.13) * iceGlow * 0.62;
+    bgDark += vec3(0.08, 0.024, 0.012) * warmGlow * 0.20;
+    float edgeVignette = smoothstep(0.12, 0.76, length(auroraUv * vec2(1.12, 0.98)));
+    float bottomVignette = smoothstep(0.08, 0.72, 1.0 - vUv.y);
+    float vignette = max(edgeVignette * 0.88, bottomVignette * 0.80);
+    bgDark = mix(bgDark, vec3(0.012, 0.024, 0.018), vignette * 0.94);
+    vec3 lineDark  = vec3(0.30, 0.59, 0.56);   // muted teal contour, low contrast
 
     vec3 bg      = mix(bgLight, bgDark, uDarkMix);
     vec3 lineCol = mix(lineLight, lineDark, uDarkMix);
@@ -124,11 +145,8 @@ const frag = `
     // Tiny cursor-velocity highlight so flicks leave a faint glow.
     lineCol += cursor * 0.04;
 
-    // Line opacity: soft, tonal beige hairlines - lower alpha so
-    // the contours read as a warm beige tint rather than stark black. The lower
-    // contrast also hides most of the half-res upscale aliasing. Dark sections
-    // use white lines on navy, kept legible at a similar low alpha.
-    float lineAlpha = line * mix(0.55, 0.45, uDarkMix);
+    // The contour remains airy in light mode and recedes into the dark aurora.
+    float lineAlpha = line * mix(0.55, 0.16, uDarkMix);
     vec3 color = mix(bg, lineCol, lineAlpha);
 
     gl_FragColor = vec4(color, 1.0);
@@ -178,12 +196,12 @@ export default function HeroCanvasV2() {
     // the visitor actually flips the switch.
     const darkMix = { value: getTheme() === 'dark' ? 1 : 0 }
     let targetDark = darkMix.value
-    renderer.setClearColor(darkMix.value ? 0x070b14 : 0xf4f4ed, 1)
+    renderer.setClearColor(darkMix.value ? 0x0b1818 : 0xf4f4ed, 1)
 
     const onThemeChange = () => {
       const dark = getTheme() === 'dark'
       targetDark = dark ? 1 : 0
-      renderer.setClearColor(dark ? 0x070b14 : 0xf4f4ed, 1)
+      renderer.setClearColor(dark ? 0x0b1818 : 0xf4f4ed, 1)
     }
     window.addEventListener('themechange', onThemeChange)
 

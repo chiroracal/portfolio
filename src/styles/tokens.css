@@ -103,23 +103,27 @@
    --cream (page), --navy (ink), --white (card surface) and flips with it.
    Orange stays the single accent in both modes. */
 [data-theme='dark'] {
-  --cream:        #070B14;
-  --paper:        #0B1120;
-  --white:        #0E1626;
-  --navy:         #EDF0F6;
-  --navy-ink:     #04070F;
-  --muted:        rgba(237, 240, 246, 0.60);
-  --divider:      rgba(255, 255, 255, 0.10);
-  --line:         rgba(255, 255, 255, 0.09);
-  --line-strong:  rgba(255, 255, 255, 0.20);
-  --tint:         rgba(255, 255, 255, 0.05);
-  --tint-strong:  rgba(255, 255, 255, 0.09);
-  --glass:        rgba(14, 22, 38, 0.72);
-  --orange-ink:   #FF9A4D;
-  --panel-dark:   #0B1120;
+  --cream:        #0B1818;
+  --paper:        #102823;
+  --white:        #193733;
+  --navy:         #F1F8F7;
+  --navy-ink:     #030806;
+  --orange:       #FF865F;
+  --orange-hover: #FFA386;
+  --orange-ink:   #FFAE95;
+  --muted:        rgba(241, 248, 247, 0.68);
+  --divider:      rgba(169, 223, 229, 0.10);
+  --line:         rgba(169, 223, 229, 0.12);
+  --line-strong:  rgba(169, 223, 229, 0.22);
+  --tint:         rgba(114, 201, 198, 0.07);
+  --tint-strong:  rgba(114, 201, 198, 0.13);
+  --glass:        rgba(16, 40, 35, 0.74);
+  --panel-dark:   #102823;
+  --success:      #B7F5D5;
+  --error:        #FF9A8A;
   --brands-chip-bg:     #F4F4ED;
-  --brands-chip-border: rgba(255, 255, 255, 0.14);
-  --shadow-soft:  0 20px 60px -20px rgba(0, 0, 0, 0.75);
-  --shadow-card:  0 40px 120px -30px rgba(0, 0, 0, 0.85);
-  --shadow-btn:   0 8px 24px -8px rgba(0, 0, 0, 0.7);
+  --brands-chip-border: rgba(25, 55, 51, 0.16);
+  --shadow-soft:  0 20px 60px -20px rgba(3, 8, 6, 0.72);
+  --shadow-card:  0 40px 120px -30px rgba(3, 8, 6, 0.84);
+  --shadow-btn:   0 8px 24px -8px rgba(3, 8, 6, 0.6);
 }
